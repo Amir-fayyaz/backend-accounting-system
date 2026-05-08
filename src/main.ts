@@ -1,3 +1,4 @@
+import dataSource from '@config/dataSource';
 import { setUpSwagger } from '@config/swagger.config';
 import { Logger, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -18,6 +19,8 @@ async function bootstrap() {
       forbidNonWhitelisted: true,
     }),
   );
+
+  await dataSource.initialize();
 
   app.use(cookieParser());
 
