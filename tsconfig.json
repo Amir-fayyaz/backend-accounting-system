@@ -20,7 +20,7 @@
     "paths": {
       "@core/*": ["src/core/*"],
       "@shared/*": ["src/shared/*"],
-      "@config/*": ["src/config/*"],
+      "@config/*": ["src/configs/*"],
       "@lib/*": ["src/libs/*"]
     }
   }
