@@ -1,9 +1,11 @@
+import { loggerConfig } from '@config/logger.config';
 import { TypeOrmConfig } from '@config/typeorm.config';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { ScheduleModule } from '@nestjs/schedule';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { LoggerModule } from 'nestjs-pino';
 
 @Module({
   imports: [
@@ -19,6 +21,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       removeListener: true,
     }),
     ScheduleModule.forRoot({}),
+    LoggerModule.forRoot(loggerConfig),
   ],
   controllers: [],
   providers: [],
