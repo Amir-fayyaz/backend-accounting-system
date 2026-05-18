@@ -1,3 +1,4 @@
+import { AuthModule } from '@core/auth/auth.module';
 import { INestApplication } from '@nestjs/common';
 import { DocumentBuilder, OpenAPIObject, SwaggerModule } from '@nestjs/swagger';
 
@@ -20,7 +21,7 @@ export async function setUpSwagger(
     .build();
 
   const swaggerv1 = SwaggerModule.createDocument(app, v1config, {
-    include: [],
+    include: [AuthModule],
   });
 
   if (appv2) {

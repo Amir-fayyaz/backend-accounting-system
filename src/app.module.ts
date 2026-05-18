@@ -1,5 +1,6 @@
 import { loggerConfig } from '@config/logger.config';
 import { TypeOrmConfig } from '@config/typeorm.config';
+import { AuthModule } from '@core/auth/auth.module';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { EventEmitterModule } from '@nestjs/event-emitter';
@@ -22,6 +23,7 @@ import { LoggerModule } from 'nestjs-pino';
     }),
     ScheduleModule.forRoot({}),
     LoggerModule.forRoot(loggerConfig),
+    AuthModule,
   ],
   controllers: [],
   providers: [],
