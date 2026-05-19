@@ -1,5 +1,15 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Post,
+} from '@nestjs/common';
+import { PaginationOptions, Url } from '@shared/decorators';
+import { ApplicationMainRoles } from '@shared/enums';
 import { HashPassword } from '@shared/pipes';
+import { Paginate, PaginateQuery } from 'nestjs-paginate';
 import { CreateUserDto } from '../dto/create-user.dto';
 import { UserService } from '../services/user.service';
 
@@ -10,5 +20,27 @@ export class UserController {
   @Post()
   async create(@Body(HashPassword) dto: CreateUserDto) {
     return await this.service.create(dto);
+  }
+
+  @Get()
+  @PaginationOptions({
+    sortOptions: [{ example: 'createdAt:DESC' }],
+    filterOptions: [
+      {
+        field: 'role',
+        enum: ApplicationMainRoles,
+        example: `$eq:${ApplicationMainRoles.MAIN_OWNER}`,
+      },
+      { field: 'nationalCode', example: '$eq:0927206986' },
+      { field: 'username', example: '$ilike:alone' },
+    ],
+  })
+  async findAll(@Paginate() query: PaginateQuery, @Url() url: string) {
+    return await this.service.findAll(query, url);
+  }
+
+  @Get(':id')
+  async findOne(@Param('id', ParseUUIDPipe) id: string) {
+    return await this.service.findOne(id);
   }
 }
