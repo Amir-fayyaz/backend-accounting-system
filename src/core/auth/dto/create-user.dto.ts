@@ -25,6 +25,7 @@ export class CreateUserDto {
 
   @IsOptional()
   @IsNationalCode()
+  @NotExists(User)
   nationalCode?: string;
 
   @NotExists(User)
