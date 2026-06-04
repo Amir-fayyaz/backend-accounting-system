@@ -1,6 +1,6 @@
 export enum ApplicationMainRoles {
   MAIN_OWNER = 'main-owner',
-  COMPANY_OWNER = 'company-owner',
-  ACCOUNTANT = 'accountant',
-  VIEWER = 'viewer',
+  DOCTOR = 'doctor',
+  ADMIN = 'admin',
+  USER = 'user',
 }
