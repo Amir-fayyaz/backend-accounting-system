@@ -3,7 +3,7 @@ version: '3.8'
 services:
   mysql:
     image: mysql:8
-    container_name: clinic-mysql
+    container_name: accountingApp-mysql
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DATABASE}
@@ -12,23 +12,23 @@ services:
     ports:
       - '3306:3306'
     volumes:
-      - clinic-mysql_data:/var/lib/mysql
+      - accountingApp-mysql_data:/var/lib/mysql
     restart: unless-stopped
     networks:
-      - clinic-network
+      - accountingApp-network
 
   redis:
     image: redis:latest
-    container_name: clinic-redis
+    container_name: accountingApp-redis
     restart: always
     ports:
       - '6379:6379'
     networks:
-      - clinic-network
+      - accountingApp-network
 
 networks:
-  clinic-network:
+  accountingApp-network:
     driver: bridge
 
 volumes:
-  clinic-mysql_data:
+  accountingApp-mysql_data:
