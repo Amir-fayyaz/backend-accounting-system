@@ -6,6 +6,7 @@ import { ConfigModule } from '@nestjs/config';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { ScheduleModule } from '@nestjs/schedule';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { AppCacheModule, RedisModule } from '@shared/modules';
 import { LoggerModule } from 'nestjs-pino';
 
 @Module({
@@ -24,6 +25,8 @@ import { LoggerModule } from 'nestjs-pino';
     ScheduleModule.forRoot({}),
     LoggerModule.forRoot(loggerConfig),
     AuthModule,
+    AppCacheModule,
+    RedisModule.forRootAsync(),
   ],
   controllers: [],
   providers: [],
